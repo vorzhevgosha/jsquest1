@@ -4,9 +4,9 @@
 const Game = require('../public/js/game.js');
 
 function createGameApi(db, store) {
-  function loadProgress(userId, levels) {
+  async function loadProgress(userId, levels) {
     const known = new Set(levels.map((level) => level.id));
-    const rows = db.prepare('SELECT level_id, earned FROM progress WHERE user_id = ?').all(userId);
+    const rows = await db.prepare('SELECT level_id, earned FROM progress WHERE user_id = ?').all(userId);
     const progress = Game.emptyProgress();
     rows.forEach((row) => {
       if (known.has(row.level_id)) {
@@ -16,18 +16,18 @@ function createGameApi(db, store) {
     return progress;
   }
 
-  function levelsPublic(req, res) {
-    res.json(store.publicData());
+  async function levelsPublic(req, res) {
+    res.json(await store.publicData());
   }
 
-  function getProgress(req, res) {
-    const { levels } = store.load();
-    const progress = loadProgress(req.user.id, levels);
+  async function getProgress(req, res) {
+    const { levels } = await store.load();
+    const progress = await loadProgress(req.user.id, levels);
     res.json({ progress, rating: Game.getRating(progress) });
   }
 
-  function complete(req, res) {
-    const { levels } = store.load();
+  async function complete(req, res) {
+    const { levels } = await store.load();
     const index = levels.findIndex((level) => level.id === req.params.id);
     if (index === -1) {
       res.status(404).json({ error: 'Такого уровня нет' });
@@ -35,7 +35,7 @@ function createGameApi(db, store) {
     }
 
     const level = levels[index];
-    const progress = loadProgress(req.user.id, levels);
+    const progress = await loadProgress(req.user.id, levels);
 
     const status = Game.getLevelStatus(levels, index, progress);
     if (status.state === 'locked') {
@@ -67,9 +67,9 @@ function createGameApi(db, store) {
 
     const outcome = Game.completeLevel(progress, level, result);
     if (outcome.passed) {
-      db.prepare(
+      await db.prepare(
         `INSERT INTO progress (user_id, level_id, earned) VALUES (?, ?, ?)
-         ON CONFLICT(user_id, level_id) DO UPDATE SET earned = excluded.earned, completed_at = datetime('now')`
+         ON CONFLICT(user_id, level_id) DO UPDATE SET earned = max(progress.earned, excluded.earned), completed_at = datetime('now')`
       ).run(req.user.id, level.id, outcome.best);
     }
 
@@ -86,8 +86,8 @@ function createGameApi(db, store) {
     });
   }
 
-  function resetProgress(req, res) {
-    db.prepare('DELETE FROM progress WHERE user_id = ?').run(req.user.id);
+  async function resetProgress(req, res) {
+    await db.prepare('DELETE FROM progress WHERE user_id = ?').run(req.user.id);
     res.json({ ok: true });
   }
 

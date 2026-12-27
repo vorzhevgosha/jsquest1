@@ -19,19 +19,19 @@ function createAdminApi(db, store) {
     };
   }
 
-  function respondLevels(res, status, extra) {
-    const { data, levels } = store.load();
+  async function respondLevels(res, status, extra) {
+    const { data, levels } = await store.load();
     res.status(status).json(Object.assign(levelsPayload(data, levels), extra));
   }
 
-  function listLevels(req, res) {
-    respondLevels(res, 200);
+  async function listLevels(req, res) {
+    await respondLevels(res, 200);
   }
 
   // Добавление уровня
-  function addLevel(req, res) {
+  async function addLevel(req, res) {
     const body = req.body || {};
-    const { data } = store.load();
+    const { data } = await store.load();
     const topic = data.topics.find((item) => item.id === body.topicId);
     if (!topic) return fail(res, 400, 'Выбери тему');
 
@@ -42,15 +42,15 @@ function createAdminApi(db, store) {
     if (cleaned.error) return fail(res, 400, cleaned.error);
 
     topic.levels.push(cleaned.level);
-    store.save(data);
-    respondLevels(res, 201, { id });
+    await store.save(data);
+    await respondLevels(res, 201, { id });
     return undefined;
   }
 
   // Редактирование уровня (тип уровня не меняется)
-  function editLevel(req, res) {
+  async function editLevel(req, res) {
     const body = req.body || {};
-    const { data } = store.load();
+    const { data } = await store.load();
     const found = locate(data, req.params.id);
     if (!found) return fail(res, 404, 'Такого уровня нет');
 
@@ -66,31 +66,31 @@ function createAdminApi(db, store) {
       found.topic.levels.splice(found.index, 1);
       target.levels.push(cleaned.level);
     }
-    store.save(data);
-    respondLevels(res, 200);
+    await store.save(data);
+    await respondLevels(res, 200);
     return undefined;
   }
 
   // Удаление уровня (вместе с прогрессом игроков по нему)
-  function deleteLevel(req, res) {
-    const { data, levels } = store.load();
+  async function deleteLevel(req, res) {
+    const { data, levels } = await store.load();
     const found = locate(data, req.params.id);
     if (!found) return fail(res, 404, 'Такого уровня нет');
     if (levels.length <= 1) return fail(res, 400, 'Нельзя удалить последний уровень');
 
     found.topic.levels.splice(found.index, 1);
-    store.save(data);
-    db.prepare('DELETE FROM progress WHERE level_id = ?').run(found.level.id);
-    respondLevels(res, 200);
+    await store.save(data);
+    await db.prepare('DELETE FROM progress WHERE level_id = ?').run(found.level.id);
+    await respondLevels(res, 200);
     return undefined;
   }
 
   // Изменение порядка уровней: вверх или вниз внутри темы
-  function moveLevel(req, res) {
+  async function moveLevel(req, res) {
     const direction = (req.body || {}).direction;
     if (direction !== 'up' && direction !== 'down') return fail(res, 400, 'Укажи направление: up или down');
 
-    const { data } = store.load();
+    const { data } = await store.load();
     const found = locate(data, req.params.id);
     if (!found) return fail(res, 404, 'Такого уровня нет');
 
@@ -100,14 +100,14 @@ function createAdminApi(db, store) {
     }
     const list = found.topic.levels;
     [list[found.index], list[other]] = [list[other], list[found.index]];
-    store.save(data);
-    respondLevels(res, 200);
+    await store.save(data);
+    await respondLevels(res, 200);
     return undefined;
   }
 
   // Настройка очков и порогов: награда, зачёт теста, нужный рейтинг
-  function updateSettings(req, res) {
-    const { data } = store.load();
+  async function updateSettings(req, res) {
+    const { data } = await store.load();
     const found = locate(data, req.params.id);
     if (!found) return fail(res, 404, 'Такого уровня нет');
 
@@ -122,8 +122,8 @@ function createAdminApi(db, store) {
       if (value === null) delete found.level[key];
       else found.level[key] = value;
     });
-    store.save(data);
-    respondLevels(res, 200);
+    await store.save(data);
+    await respondLevels(res, 200);
     return undefined;
   }
 
@@ -145,26 +145,26 @@ function createAdminApi(db, store) {
   }
 
   // Поиск пользователя: по части имени или почты
-  function listUsers(req, res) {
+  async function listUsers(req, res) {
     const query = String((req.query && req.query.q) || '').trim().slice(0, 100);
     let rows;
     if (query) {
       const pattern = '%' + escapeLike(query) + '%';
-      rows = db
+      rows = await db
         .prepare(
           `SELECT * FROM users WHERE username LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' ORDER BY id LIMIT 200`
         )
         .all(pattern, pattern);
     } else {
-      rows = db.prepare('SELECT * FROM users ORDER BY id LIMIT 200').all();
+      rows = await db.prepare('SELECT * FROM users ORDER BY id LIMIT 200').all();
     }
     res.json({ users: rows.map(toUser) });
   }
 
   // Находит пользователя, которым администратор может управлять (не себя и не другого админа)
-  function manageableUser(req, res, action) {
+  async function manageableUser(req, res, action) {
     const id = Number(req.params.id);
-    const row = Number.isInteger(id) ? db.prepare('SELECT * FROM users WHERE id = ?').get(id) : undefined;
+    const row = Number.isInteger(id) ? await db.prepare('SELECT * FROM users WHERE id = ?').get(id) : undefined;
     if (!row) {
       fail(res, 404, 'Пользователь не найден');
       return null;
@@ -181,40 +181,40 @@ function createAdminApi(db, store) {
   }
 
   // Блокировка и разблокировка
-  function setBlocked(req, res) {
+  async function setBlocked(req, res) {
     const blocked = (req.body || {}).blocked;
     if (typeof blocked !== 'boolean') return fail(res, 400, 'Укажи blocked: true или false');
 
-    const row = manageableUser(req, res, 'блокировать');
+    const row = await manageableUser(req, res, 'блокировать');
     if (!row) return undefined;
 
-    db.prepare('UPDATE users SET blocked = ? WHERE id = ?').run(blocked ? 1 : 0, row.id);
-    if (blocked) db.prepare('DELETE FROM sessions WHERE user_id = ?').run(row.id); // выкидываем из аккаунта сразу
-    res.json({ user: toUser(db.prepare('SELECT * FROM users WHERE id = ?').get(row.id)) });
+    await db.prepare('UPDATE users SET blocked = ? WHERE id = ?').run(blocked ? 1 : 0, row.id);
+    if (blocked) await db.prepare('DELETE FROM sessions WHERE user_id = ?').run(row.id); // выкидываем из аккаунта сразу
+    res.json({ user: toUser(await db.prepare('SELECT * FROM users WHERE id = ?').get(row.id)) });
     return undefined;
   }
 
   // Удаление аккаунта (сессии и прогресс удаляются каскадом)
-  function deleteUser(req, res) {
-    const row = manageableUser(req, res, 'удалить');
+  async function deleteUser(req, res) {
+    const row = await manageableUser(req, res, 'удалить');
     if (!row) return;
-    db.prepare('DELETE FROM users WHERE id = ?').run(row.id);
+    await db.prepare('DELETE FROM users WHERE id = ?').run(row.id);
     res.json({ ok: true });
   }
 
   // ---------- Статистика ----------
 
-  function stats(req, res) {
-    const { levels } = store.load();
+  async function stats(req, res) {
+    const { levels } = await store.load();
     const known = new Set(levels.map((level) => level.id));
-    const players = db.prepare("SELECT id, username, blocked, created_at FROM users WHERE role != 'admin' ORDER BY id").all();
-    const rows = db
+    const players = await db.prepare("SELECT id, username, blocked, created_at FROM users WHERE role != 'admin' ORDER BY id").all();
+    const rows = (await db
       .prepare(
         `SELECT progress.user_id, progress.level_id, progress.earned, progress.completed_at
          FROM progress JOIN users ON users.id = progress.user_id
          WHERE users.role != 'admin'`
       )
-      .all()
+      .all())
       .filter((row) => known.has(row.level_id));
 
     // Прохождение уровней

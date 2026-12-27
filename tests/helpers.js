@@ -54,7 +54,7 @@ function setup(options) {
       ip: ip || '127.0.0.1',
     });
     const res = mockRes();
-    auth.attachUser(req, res, () => {});
+    await auth.attachUser(req, res, () => {});
     await handler(req, res);
     return res;
   }

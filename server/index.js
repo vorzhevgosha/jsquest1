@@ -34,7 +34,7 @@ function createApp(options) {
     res.setHeader('Cache-Control', 'no-store');
     next();
   });
-  app.use('/api', auth.attachUser);
+  app.use('/api', wrap(auth.attachUser));
 
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', time: new Date().toISOString() });
@@ -43,29 +43,29 @@ function createApp(options) {
   // Авторизация
   app.post('/api/auth/register', wrap(auth.register));
   app.post('/api/auth/login', wrap(auth.login));
-  app.post('/api/auth/logout', auth.logout);
+  app.post('/api/auth/logout', wrap(auth.logout));
   app.get('/api/auth/me', auth.me);
   app.post('/api/auth/password', auth.requireAuth, wrap(auth.changePassword));
   app.post('/api/auth/delete', auth.requireAuth, wrap(auth.deleteAccount));
 
   // Игра
-  app.get('/api/levels', gameApi.levelsPublic);
-  app.get('/api/progress', auth.requireAuth, gameApi.getProgress);
-  app.post('/api/levels/:id/complete', auth.requireAuth, gameApi.complete);
-  app.post('/api/progress/reset', auth.requireAuth, gameApi.resetProgress);
+  app.get('/api/levels', wrap(gameApi.levelsPublic));
+  app.get('/api/progress', auth.requireAuth, wrap(gameApi.getProgress));
+  app.post('/api/levels/:id/complete', auth.requireAuth, wrap(gameApi.complete));
+  app.post('/api/progress/reset', auth.requireAuth, wrap(gameApi.resetProgress));
 
   // Администратор: управление уровнями и пользователями, статистика
   const admin = [auth.requireAuth, auth.requireAdmin];
-  app.get('/api/admin/levels', ...admin, adminApi.listLevels);
-  app.post('/api/admin/levels', ...admin, adminApi.addLevel);
-  app.put('/api/admin/levels/:id', ...admin, adminApi.editLevel);
-  app.delete('/api/admin/levels/:id', ...admin, adminApi.deleteLevel);
-  app.post('/api/admin/levels/:id/move', ...admin, adminApi.moveLevel);
-  app.patch('/api/admin/levels/:id/settings', ...admin, adminApi.updateSettings);
-  app.get('/api/admin/users', ...admin, adminApi.listUsers);
-  app.post('/api/admin/users/:id/block', ...admin, adminApi.setBlocked);
-  app.delete('/api/admin/users/:id', ...admin, adminApi.deleteUser);
-  app.get('/api/admin/stats', ...admin, adminApi.stats);
+  app.get('/api/admin/levels', ...admin, wrap(adminApi.listLevels));
+  app.post('/api/admin/levels', ...admin, wrap(adminApi.addLevel));
+  app.put('/api/admin/levels/:id', ...admin, wrap(adminApi.editLevel));
+  app.delete('/api/admin/levels/:id', ...admin, wrap(adminApi.deleteLevel));
+  app.post('/api/admin/levels/:id/move', ...admin, wrap(adminApi.moveLevel));
+  app.patch('/api/admin/levels/:id/settings', ...admin, wrap(adminApi.updateSettings));
+  app.get('/api/admin/users', ...admin, wrap(adminApi.listUsers));
+  app.post('/api/admin/users/:id/block', ...admin, wrap(adminApi.setBlocked));
+  app.delete('/api/admin/users/:id', ...admin, wrap(adminApi.deleteUser));
+  app.get('/api/admin/stats', ...admin, wrap(adminApi.stats));
 
   // Ответ на неизвестные API-запросы
   app.use('/api', (req, res) => {
