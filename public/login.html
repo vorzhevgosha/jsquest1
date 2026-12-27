@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — JS Quest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="logo">JS<span>Quest</span></a>
+    <nav class="nav">
+      <a href="/">Главная</a>
+      <a href="levels.html">Уровни</a>
+      <span class="auth-nav" id="auth-nav"></span>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <form class="auth-card" id="login-form" novalidate>
+      <h1>Вход</h1>
+
+      <label class="form-field">
+        <span>Имя или почта</span>
+        <input type="text" id="login" name="login" autocomplete="username" autofocus required>
+      </label>
+
+      <label class="form-field">
+        <span>Пароль</span>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </label>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <button class="btn" type="submit" id="submit">Войти</button>
+      <p class="form-hint">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>JS Quest — учебный проект</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>

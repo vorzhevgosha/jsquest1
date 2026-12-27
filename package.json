@@ -1,0 +1,19 @@
+{
+  "name": "jsquest1",
+  "version": "0.1.0",
+  "description": "Сайт-игра для изучения JavaScript",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "make-admin": "node --disable-warning=ExperimentalWarning server/make-admin.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация — JS Quest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="logo">JS<span>Quest</span></a>
+    <nav class="nav">
+      <a href="/">Главная</a>
+      <a href="levels.html">Уровни</a>
+      <span class="auth-nav" id="auth-nav"></span>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <form class="auth-card" id="register-form" novalidate>
+      <h1>Регистрация</h1>
+
+      <label class="form-field">
+        <span>Имя пользователя</span>
+        <input type="text" id="username" name="username" autocomplete="username" autofocus required>
+        <small>3–20 символов: латинские буквы, цифры и _</small>
+      </label>
+
+      <label class="form-field">
+        <span>Почта</span>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </label>
+
+      <label class="form-field">
+        <span>Пароль</span>
+        <input type="password" id="password" name="password" autocomplete="new-password" required>
+        <small>Не короче 8 символов</small>
+      </label>
+
+      <label class="form-field">
+        <span>Повтори пароль</span>
+        <input type="password" id="password2" name="password2" autocomplete="new-password" required>
+      </label>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <button class="btn" type="submit" id="submit">Создать аккаунт</button>
+      <p class="form-hint">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>JS Quest — учебный проект</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>

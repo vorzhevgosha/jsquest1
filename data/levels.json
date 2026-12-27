@@ -1,0 +1,1907 @@
+{
+  "topics": [
+    {
+      "id": "variables",
+      "title": "Тема 1. Переменные",
+      "description": "Как хранить данные в программе: let и const.",
+      "levels": [
+        {
+          "id": "variables-theory",
+          "type": "theory",
+          "title": "Что такое переменная",
+          "requiredRating": 0,
+          "content": [
+            {
+              "type": "text",
+              "text": "Переменная — это «коробка» с названием, в которую программа кладёт значение: число, текст и так далее."
+            },
+            {
+              "type": "code",
+              "text": "let age = 18;\nconsole.log(age); // 18"
+            },
+            {
+              "type": "text",
+              "text": "Слово let создаёт переменную, значение которой можно менять. Слово const создаёт переменную, значение которой менять нельзя."
+            },
+            {
+              "type": "code",
+              "text": "let score = 0;\nscore = 10;      // можно\n\nconst city = \"Минск\";\ncity = \"Брест\";  // ОШИБКА: const менять нельзя"
+            },
+            {
+              "type": "text",
+              "text": "Имя переменной пишут латинскими буквами, оно не может начинаться с цифры. Большие и маленькие буквы считаются разными: score и Score — это разные переменные."
+            }
+          ]
+        },
+        {
+          "id": "variables-test",
+          "type": "test",
+          "title": "Тест: переменные",
+          "requiredRating": 0,
+          "questions": [
+            {
+              "text": "Каким словом создают переменную, значение которой можно менять?",
+              "options": [
+                "const",
+                "let",
+                "change",
+                "set"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что будет, если выполнить код?\nconst x = 5;\nx = 6;",
+              "options": [
+                "x станет равно 6",
+                "Будет ошибка",
+                "x станет равно 11",
+                "Ничего не произойдёт"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Какое имя переменной записано правильно?",
+              "options": [
+                "2score",
+                "my-score",
+                "myScore",
+                "my score"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nlet a = 2;\na = 5;\nconsole.log(a);",
+              "options": [
+                "2",
+                "7",
+                "5",
+                "a"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что хранит переменная?",
+              "options": [
+                "Только числа",
+                "Значение: число, текст и другое",
+                "Только текст",
+                "Ничего"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Каким словом создают переменную, значение которой менять нельзя?",
+              "options": [
+                "let",
+                "fixed",
+                "const",
+                "static"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nlet x = 3;\nx = x + 4;\nconsole.log(x);",
+              "options": [
+                "7",
+                "3",
+                "34",
+                "x + 4"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "С чего НЕ может начинаться имя переменной?",
+              "options": [
+                "С маленькой буквы",
+                "С большой буквы",
+                "Со знака _",
+                "С цифры"
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Что выведет код?\nlet a = 1;\nlet b = a;\na = 2;\nconsole.log(b);",
+              "options": [
+                "2",
+                "1",
+                "a",
+                "undefined"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Переменные score и Score — это…",
+              "options": [
+                "Одна и та же переменная",
+                "Ошибка в программе",
+                "Две разные переменные",
+                "Две константы"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "variables-practice",
+          "type": "practice",
+          "title": "Практика: площадь прямоугольника",
+          "requiredRating": 12,
+          "task": "Допиши функцию area(width, height): она возвращает площадь прямоугольника, то есть ширину, умноженную на высоту. Например, area(3, 4) вернёт 12.",
+          "functionName": "area",
+          "starterCode": "function area(width, height) {\n  // умножь width на height и верни результат через return\n}\n",
+          "tests": [
+            {
+              "args": [
+                3,
+                4
+              ],
+              "expected": 12
+            },
+            {
+              "args": [
+                10,
+                5
+              ],
+              "expected": 50
+            },
+            {
+              "args": [
+                0,
+                7
+              ],
+              "expected": 0
+            },
+            {
+              "args": [
+                2.5,
+                2
+              ],
+              "expected": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "title": "Тема 2. Типы данных",
+      "description": "Числа, строки и логические значения.",
+      "levels": [
+        {
+          "id": "types-theory",
+          "type": "theory",
+          "title": "Основные типы данных",
+          "requiredRating": 65,
+          "content": [
+            {
+              "type": "text",
+              "text": "У каждого значения есть тип. Три главных типа: число (number), строка (string) — текст в кавычках, и логическое значение (boolean) — это true или false."
+            },
+            {
+              "type": "code",
+              "text": "42        // число\n\"привет\"  // строка\ntrue      // логическое значение"
+            },
+            {
+              "type": "text",
+              "text": "Узнать тип значения можно с помощью typeof:"
+            },
+            {
+              "type": "code",
+              "text": "typeof 42;      // \"number\"\ntypeof \"привет\"; // \"string\"\ntypeof true;    // \"boolean\""
+            },
+            {
+              "type": "text",
+              "text": "Осторожно: плюс между числами складывает, а плюс со строкой склеивает."
+            },
+            {
+              "type": "code",
+              "text": "5 + 3;    // 8\n\"5\" + 3;  // \"53\""
+            }
+          ]
+        },
+        {
+          "id": "types-test",
+          "type": "test",
+          "title": "Тест: типы данных",
+          "requiredRating": 65,
+          "questions": [
+            {
+              "text": "Что вернёт typeof \"hello\"?",
+              "options": [
+                "\"string\"",
+                "\"text\"",
+                "\"char\"",
+                "\"word\""
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что вернёт typeof true?",
+              "options": [
+                "\"bool\"",
+                "\"boolean\"",
+                "\"number\"",
+                "\"string\""
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Чему равно 5 + 3 ?",
+              "options": [
+                "8",
+                "\"53\"",
+                "Ошибка",
+                "0"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Чему равно \"5\" + 3 ?",
+              "options": [
+                "8",
+                "\"53\"",
+                "Ошибка",
+                "NaN"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Какого типа значение \"42\" (в кавычках)?",
+              "options": [
+                "number",
+                "string",
+                "boolean",
+                "undefined"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что вернёт typeof 3.14?",
+              "options": [
+                "\"float\"",
+                "\"string\"",
+                "\"number\"",
+                "\"decimal\""
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Какие значения бывают у типа boolean?",
+              "options": [
+                "true и false",
+                "0, 1 и 2",
+                "любые числа",
+                "любой текст"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Чему равно \"2\" + \"3\"?",
+              "options": [
+                "5",
+                "\"5\"",
+                "Будет ошибка",
+                "\"23\""
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Какого типа значение false (без кавычек)?",
+              "options": [
+                "string",
+                "boolean",
+                "number",
+                "undefined"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что вернёт typeof \"true\" (в кавычках)?",
+              "options": [
+                "\"boolean\"",
+                "\"true\"",
+                "\"string\"",
+                "\"number\""
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "types-practice",
+          "type": "practice",
+          "title": "Практика: тип значения",
+          "requiredRating": 77,
+          "task": "Допиши функцию getType(x): она возвращает тип значения x в виде строки. Например, getType(5) вернёт \"number\". Подсказка: используй typeof.",
+          "functionName": "getType",
+          "starterCode": "function getType(x) {\n  // верни typeof x\n}\n",
+          "tests": [
+            {
+              "args": [
+                5
+              ],
+              "expected": "number"
+            },
+            {
+              "args": [
+                "привет"
+              ],
+              "expected": "string"
+            },
+            {
+              "args": [
+                true
+              ],
+              "expected": "boolean"
+            },
+            {
+              "args": [
+                3.14
+              ],
+              "expected": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conditions",
+      "title": "Тема 3. Условные алгоритмы",
+      "description": "Полное и неполное ветвление: if, else и логические операторы.",
+      "levels": [
+        {
+          "id": "conditions-theory",
+          "type": "theory",
+          "title": "Полное и неполное ветвление",
+          "requiredRating": 130,
+          "content": [
+            {
+              "type": "text",
+              "text": "Условие помогает программе выбрать, что делать. Если условие верно, выполняется один код, если нет — другой."
+            },
+            {
+              "type": "text",
+              "text": "Алгоритм с условием называют разветвляющимся. Ветвление бывает полным и неполным. В полном есть действия на оба случая: if выполняется, когда условие верно, else — когда неверно."
+            },
+            {
+              "type": "code",
+              "text": "const age = 20;\n\nif (age >= 18) {\n  console.log(\"Взрослый\");\n} else {\n  console.log(\"Ребёнок\");\n}"
+            },
+            {
+              "type": "text",
+              "text": "В неполном ветвлении блока else нет: если условие неверно, программа просто идёт дальше."
+            },
+            {
+              "type": "code",
+              "text": "const balance = 0;\n\nif (balance === 0) {\n  console.log(\"Пополни счёт\");\n}\nconsole.log(\"Готово\"); // выполнится в любом случае"
+            },
+            {
+              "type": "text",
+              "text": "Если вариантов больше двух, добавляют else if."
+            },
+            {
+              "type": "code",
+              "text": "const mark = 7;\n\nif (mark >= 9) {\n  console.log(\"Отлично\");\n} else if (mark >= 6) {\n  console.log(\"Хорошо\");\n} else {\n  console.log(\"Нужно повторить\");\n}"
+            },
+            {
+              "type": "text",
+              "text": "Знаки сравнения: === (равно), !== (не равно), > (больше), < (меньше), >= (больше или равно), <= (меньше или равно)."
+            },
+            {
+              "type": "text",
+              "text": "Условия можно соединять: && значит «и» (должны быть верны оба), || значит «или» (достаточно одного). Знак ! значит «не»: !true равно false."
+            },
+            {
+              "type": "code",
+              "text": "const hour = 10;\n\nif (hour >= 9 && hour < 18) {\n  console.log(\"Открыто\");\n}"
+            }
+          ]
+        },
+        {
+          "id": "conditions-test",
+          "type": "test",
+          "title": "Тест: условные алгоритмы",
+          "requiredRating": 130,
+          "questions": [
+            {
+              "text": "Какой знак проверяет, что два значения равны?",
+              "options": [
+                "=",
+                "==",
+                "===",
+                "=>"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nif (5 > 3) {\n  console.log(\"да\");\n} else {\n  console.log(\"нет\");\n}",
+              "options": [
+                "да",
+                "нет",
+                "да и нет",
+                "Ничего"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что означает &&?",
+              "options": [
+                "И",
+                "ИЛИ",
+                "НЕ",
+                "Равно"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что означает ||?",
+              "options": [
+                "И",
+                "ИЛИ",
+                "НЕ",
+                "Равно"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Чему равно !true ?",
+              "options": [
+                "true",
+                "false",
+                "undefined",
+                "1"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что такое неполное ветвление?",
+              "options": [
+                "if вместе с else",
+                "else без блока if",
+                "if без блока else",
+                "Цикл внутри if"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что такое полное ветвление?",
+              "options": [
+                "Есть действия и для «да», и для «нет»",
+                "Действие есть только для «да»",
+                "Действие повторяется несколько раз",
+                "Условие всегда верно"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что выведет код?\nconst x = 2;\nif (x > 5) {\n  console.log(\"A\");\n}\nconsole.log(\"B\");",
+              "options": [
+                "A",
+                "A и B",
+                "Ничего",
+                "B"
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Что выведет код?\nconst n = 0;\nif (n > 0) {\n  console.log(\"плюс\");\n} else if (n < 0) {\n  console.log(\"минус\");\n} else {\n  console.log(\"ноль\");\n}",
+              "options": [
+                "плюс",
+                "ноль",
+                "минус",
+                "Ничего"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Чему равно 7 > 3 && 2 > 5?",
+              "options": [
+                "true",
+                "7",
+                "false",
+                "undefined"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "conditions-practice",
+          "type": "practice",
+          "title": "Практика: совершеннолетие",
+          "requiredRating": 142,
+          "task": "Допиши функцию isAdult(age): она возвращает true, если возраст age равен 18 или больше, и false в остальных случаях. Подсказка: верни результат сравнения age >= 18.",
+          "functionName": "isAdult",
+          "starterCode": "function isAdult(age) {\n  // верни результат сравнения age >= 18\n}\n",
+          "tests": [
+            {
+              "args": [
+                20
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                18
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                17
+              ],
+              "expected": false
+            },
+            {
+              "args": [
+                5
+              ],
+              "expected": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Тема 4. Циклы",
+      "description": "Как повторять действия: for и while.",
+      "levels": [
+        {
+          "id": "loops-theory",
+          "type": "theory",
+          "title": "Что такое цикл",
+          "requiredRating": 195,
+          "content": [
+            {
+              "type": "text",
+              "text": "Цикл повторяет код несколько раз. Так не нужно писать одно и то же много раз подряд."
+            },
+            {
+              "type": "code",
+              "text": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}\n// 1\n// 2\n// 3"
+            },
+            {
+              "type": "text",
+              "text": "В скобках у for три части: с чего начать (let i = 1), до каких пор повторять (i <= 3) и что менять после каждого круга (i++ — увеличить i на 1)."
+            },
+            {
+              "type": "text",
+              "text": "Цикл while повторяет код, пока условие верно."
+            },
+            {
+              "type": "code",
+              "text": "let n = 0;\nwhile (n < 3) {\n  n = n + 1;\n}\nconsole.log(n); // 3"
+            },
+            {
+              "type": "text",
+              "text": "Осторожно: если условие всегда верно, цикл никогда не закончится и программа зависнет."
+            }
+          ]
+        },
+        {
+          "id": "loops-test",
+          "type": "test",
+          "title": "Тест: циклы",
+          "requiredRating": 195,
+          "questions": [
+            {
+              "text": "Сколько раз выполнится тело цикла?\nfor (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "Бесконечно"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что делает i++ ?",
+              "options": [
+                "Уменьшает i на 1",
+                "Увеличивает i на 1",
+                "Умножает i на 2",
+                "Останавливает цикл"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\nlet n = 0;\nwhile (n < 3) {\n  n = n + 1;\n}\nconsole.log(n);",
+              "options": [
+                "0",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Для чего нужен цикл?",
+              "options": [
+                "Чтобы повторять код",
+                "Чтобы создавать переменные",
+                "Чтобы сравнивать числа",
+                "Чтобы удалять код"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что случится с этим циклом?\nlet i = 0;\nwhile (i < 5) {\n  console.log(i);\n}",
+              "options": [
+                "Выведет 0, 1, 2, 3, 4",
+                "Никогда не закончится, потому что i не меняется",
+                "Не выведет ничего",
+                "Будет ошибка"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\nfor (let i = 2; i <= 4; i++) {\n  console.log(i);\n}",
+              "options": [
+                "2, 3",
+                "0, 1, 2, 3, 4",
+                "2, 3, 4",
+                "3, 4"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nlet s = 0;\nfor (let i = 1; i <= 3; i++) {\n  s = s + i;\n}\nconsole.log(s);",
+              "options": [
+                "6",
+                "3",
+                "4",
+                "123"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Пока что повторяется цикл while?",
+              "options": [
+                "Пока условие неверно",
+                "Ровно один раз",
+                "Ровно десять раз",
+                "Пока условие верно"
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Сколько раз выполнится тело цикла?\nlet n = 5;\nwhile (n < 3) {\n  n++;\n}",
+              "options": [
+                "1",
+                "0",
+                "3",
+                "5"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Какая часть for (let i = 0; i < 10; i++) задаёт, до каких пор повторять?",
+              "options": [
+                "let i = 0",
+                "i++",
+                "i < 10",
+                "for"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "loops-practice",
+          "type": "practice",
+          "title": "Практика: сумма чисел",
+          "requiredRating": 207,
+          "task": "Допиши функцию sumTo(n): она возвращает сумму чисел от 1 до n. Например, sumTo(3) вернёт 6, потому что 1 + 2 + 3 = 6. Цикл for нужно написать на месте комментария.",
+          "functionName": "sumTo",
+          "starterCode": "function sumTo(n) {\n  let sum = 0;\n  // добавь цикл for: для каждого i от 1 до n прибавляй i к sum\n  return sum;\n}\n",
+          "tests": [
+            {
+              "args": [
+                1
+              ],
+              "expected": 1
+            },
+            {
+              "args": [
+                3
+              ],
+              "expected": 6
+            },
+            {
+              "args": [
+                5
+              ],
+              "expected": 15
+            },
+            {
+              "args": [
+                10
+              ],
+              "expected": 55
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Тема 5. Массивы",
+      "description": "Как хранить много значений в одном списке.",
+      "levels": [
+        {
+          "id": "arrays-theory",
+          "type": "theory",
+          "title": "Что такое массив",
+          "requiredRating": 260,
+          "content": [
+            {
+              "type": "text",
+              "text": "Массив — это список значений. Его записывают в квадратных скобках через запятую."
+            },
+            {
+              "type": "code",
+              "text": "const fruits = [\"яблоко\", \"груша\", \"слива\"];\nconsole.log(fruits.length); // 3"
+            },
+            {
+              "type": "text",
+              "text": "У каждого элемента есть номер — индекс. Счёт идёт с нуля: первый элемент имеет индекс 0, второй — 1, и так далее."
+            },
+            {
+              "type": "code",
+              "text": "console.log(fruits[0]); // яблоко\nconsole.log(fruits[2]); // слива"
+            },
+            {
+              "type": "text",
+              "text": "Метод push добавляет элемент в конец массива, а pop убирает последний."
+            },
+            {
+              "type": "code",
+              "text": "const nums = [1, 2];\nnums.push(3); // теперь [1, 2, 3]\nnums.pop();   // снова [1, 2]"
+            },
+            {
+              "type": "text",
+              "text": "Индекс последнего элемента равен length - 1. Например, в массиве из трёх элементов последний имеет индекс 2."
+            }
+          ]
+        },
+        {
+          "id": "arrays-test",
+          "type": "test",
+          "title": "Тест: массивы",
+          "requiredRating": 260,
+          "questions": [
+            {
+              "text": "Какой индекс у первого элемента массива?",
+              "options": [
+                "0",
+                "1",
+                "-1",
+                "2"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что выведет код?\nconst a = [10, 20, 30];\nconsole.log(a[1]);",
+              "options": [
+                "10",
+                "20",
+                "30",
+                "undefined"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Чему равно a.length?\nconst a = [\"x\", \"y\", \"z\"];",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "0"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Какой метод добавляет элемент в конец массива?",
+              "options": [
+                "pop",
+                "add",
+                "push",
+                "last"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nconst a = [1, 2];\na.push(3);\nconsole.log(a.length);",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "1"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "В каких скобках записывают массив?",
+              "options": [
+                "В круглых ( )",
+                "В фигурных { }",
+                "В квадратных [ ]",
+                "В угловых < >"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что делает метод pop()?",
+              "options": [
+                "Убирает последний элемент",
+                "Убирает первый элемент",
+                "Добавляет элемент в конец",
+                "Очищает весь массив"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Чему равен индекс последнего элемента массива a?",
+              "options": [
+                "a.length",
+                "a.length + 1",
+                "1",
+                "a.length - 1"
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Что выведет код?\nconst a = [4, 5];\nconsole.log(a[2]);",
+              "options": [
+                "5",
+                "undefined",
+                "4",
+                "0"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\nconst a = [1, 2, 3];\na.pop();\nconsole.log(a.length);",
+              "options": [
+                "3",
+                "1",
+                "2",
+                "4"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "arrays-practice",
+          "type": "practice",
+          "title": "Практика: последний элемент",
+          "requiredRating": 272,
+          "task": "Допиши функцию lastItem(items): она возвращает последний элемент массива. Например, lastItem([1, 2, 3]) вернёт 3. Подсказка: индекс последнего элемента равен items.length - 1.",
+          "functionName": "lastItem",
+          "starterCode": "function lastItem(items) {\n  // верни элемент с индексом items.length - 1\n}\n",
+          "tests": [
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "expected": 3
+            },
+            {
+              "args": [
+                [
+                  "a",
+                  "b"
+                ]
+              ],
+              "expected": "b"
+            },
+            {
+              "args": [
+                [
+                  7
+                ]
+              ],
+              "expected": 7
+            },
+            {
+              "args": [
+                [
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "expected": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Тема 6. Функции",
+      "description": "Как оформлять код в блоки, которые можно использовать снова.",
+      "levels": [
+        {
+          "id": "functions-theory",
+          "type": "theory",
+          "title": "Что такое функция",
+          "requiredRating": 325,
+          "content": [
+            {
+              "type": "text",
+              "text": "Функция — это кусочек кода с названием, который можно запускать много раз."
+            },
+            {
+              "type": "code",
+              "text": "function double(x) {\n  return x * 2;\n}\n\nconsole.log(double(4));  // 8\nconsole.log(double(10)); // 20"
+            },
+            {
+              "type": "text",
+              "text": "В скобках перечисляют параметры — значения, которые функция получает. Слово return возвращает результат работы функции."
+            },
+            {
+              "type": "text",
+              "text": "Переменные, созданные внутри функции, видны только внутри неё."
+            },
+            {
+              "type": "code",
+              "text": "function test() {\n  const secret = 42;\n}\ntest();\nconsole.log(secret); // ОШИБКА: снаружи secret не видно"
+            },
+            {
+              "type": "text",
+              "text": "Есть и короткая запись — стрелочная функция. Она делает то же самое:"
+            },
+            {
+              "type": "code",
+              "text": "const triple = (x) => x * 3;\nconsole.log(triple(5)); // 15"
+            }
+          ]
+        },
+        {
+          "id": "functions-test",
+          "type": "test",
+          "title": "Тест: функции",
+          "requiredRating": 325,
+          "questions": [
+            {
+              "text": "Что выведет код?\nfunction add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));",
+              "options": [
+                "23",
+                "5",
+                "undefined",
+                "a + b"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что делает слово return?",
+              "options": [
+                "Возвращает результат функции",
+                "Создаёт переменную",
+                "Запускает цикл",
+                "Выводит текст на экран"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что вернёт функция, в которой нет return?",
+              "options": [
+                "0",
+                "null",
+                "undefined",
+                "Пустую строку"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что произойдёт?\nfunction setX() {\n  const x = 5;\n}\nsetX();\nconsole.log(x);",
+              "options": [
+                "Выведется 5",
+                "Выведется undefined",
+                "Будет ошибка: снаружи x не видно",
+                "Выведется setX"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Как называется такая запись?\nconst sq = (x) => x * x;",
+              "options": [
+                "Стрелочная функция",
+                "Цикл",
+                "Массив",
+                "Условие"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что такое параметры функции?",
+              "options": [
+                "Значения, которые она выводит",
+                "Названия всех функций",
+                "Значения, которые она получает",
+                "Команды для остановки"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nfunction double(x) {\n  return x * 2;\n}\nconsole.log(double(double(3)));",
+              "options": [
+                "12",
+                "6",
+                "9",
+                "3"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Как вызвать функцию hello?",
+              "options": [
+                "call hello",
+                "function hello",
+                "hello[]",
+                "hello()"
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Что выведет код?\nfunction f(a) {\n  return a - 1;\n  console.log(\"после\");\n}\nconsole.log(f(5));",
+              "options": [
+                "после и 4",
+                "4",
+                "5",
+                "после"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что вернёт вызов triple(4)?\nconst triple = (x) => x * 3;",
+              "options": [
+                "7",
+                "43",
+                "12",
+                "undefined"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "functions-practice",
+          "type": "practice",
+          "title": "Практика: квадрат числа",
+          "requiredRating": 337,
+          "task": "Допиши функцию square(x): она возвращает квадрат числа, то есть x, умноженное на x. Например, square(3) вернёт 9.",
+          "functionName": "square",
+          "starterCode": "function square(x) {\n  // верни x * x\n}\n",
+          "tests": [
+            {
+              "args": [
+                3
+              ],
+              "expected": 9
+            },
+            {
+              "args": [
+                5
+              ],
+              "expected": 25
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": 0
+            },
+            {
+              "args": [
+                -4
+              ],
+              "expected": 16
+            },
+            {
+              "args": [
+                1.5
+              ],
+              "expected": 2.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Тема 7. Строки",
+      "description": "Как работать с текстом: длина, символы и методы строк.",
+      "levels": [
+        {
+          "id": "strings-theory",
+          "type": "theory",
+          "title": "Что такое строка",
+          "requiredRating": 390,
+          "content": [
+            {
+              "type": "text",
+              "text": "Строка — это текст в кавычках: одинарных или двойных."
+            },
+            {
+              "type": "code",
+              "text": "const a = \"Привет\";\nconst b = \"мир\";\nconsole.log(a + \" \" + b); // Привет мир"
+            },
+            {
+              "type": "text",
+              "text": "Длина строки хранится в свойстве length. Символы нумеруются с нуля, как элементы массива."
+            },
+            {
+              "type": "code",
+              "text": "const word = \"JavaScript\";\nconsole.log(word.length); // 10\nconsole.log(word[0]);     // J"
+            },
+            {
+              "type": "text",
+              "text": "Полезные методы строк: toUpperCase() делает все буквы заглавными, toLowerCase() — строчными, trim() убирает пробелы по краям. Метод возвращает новую строку, а старая не меняется."
+            },
+            {
+              "type": "code",
+              "text": "console.log(\"abc\".toUpperCase()); // ABC\nconsole.log(\"ABC\".toLowerCase()); // abc\nconsole.log(\"  Hi  \".trim());     // Hi"
+            }
+          ]
+        },
+        {
+          "id": "strings-test",
+          "type": "test",
+          "title": "Тест: строки",
+          "requiredRating": 390,
+          "questions": [
+            {
+              "text": "Что выведет код?\nconsole.log(\"Java\".length);",
+              "options": [
+                "3",
+                "4",
+                "5",
+                "undefined"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\nconsole.log(\"код\"[0]);",
+              "options": [
+                "к",
+                "о",
+                "д",
+                "0"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что выведет код?\nconsole.log(\"abc\".toUpperCase());",
+              "options": [
+                "abc",
+                "Abc",
+                "ABC",
+                "undefined"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nconsole.log(\"ABC\".toLowerCase());",
+              "options": [
+                "ABC",
+                "abc",
+                "Abc",
+                "undefined"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что делает метод trim()?",
+              "options": [
+                "Убирает пробелы по краям строки",
+                "Делает буквы заглавными",
+                "Считает длину строки",
+                "Удаляет всю строку"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "В чём хранится длина строки?",
+              "options": [
+                "В свойстве size",
+                "В методе trim()",
+                "В свойстве length",
+                "В индексе 0"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nconsole.log(\"Hello\"[1]);",
+              "options": [
+                "e",
+                "H",
+                "l",
+                "1"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что выведет код?\nconsole.log(\"Java\" + \"Script\");",
+              "options": [
+                "Java Script",
+                "Java+Script",
+                "Будет ошибка",
+                "JavaScript"
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Что выведет код?\nconst s = \"abc\";\ns.toUpperCase();\nconsole.log(s);",
+              "options": [
+                "ABC",
+                "abc",
+                "Abc",
+                "undefined"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\nconsole.log(\"  ok \".trim().length);",
+              "options": [
+                "5",
+                "3",
+                "2",
+                "4"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "strings-practice",
+          "type": "practice",
+          "title": "Практика: заглавные буквы",
+          "requiredRating": 402,
+          "task": "Допиши функцию shout(text): она возвращает text заглавными буквами с восклицательным знаком в конце. Например, shout(\"привет\") вернёт \"ПРИВЕТ!\".",
+          "functionName": "shout",
+          "starterCode": "function shout(text) {\n  // сделай буквы заглавными (toUpperCase) и добавь \"!\" в конец\n}\n",
+          "tests": [
+            {
+              "args": [
+                "привет"
+              ],
+              "expected": "ПРИВЕТ!"
+            },
+            {
+              "args": [
+                "hi"
+              ],
+              "expected": "HI!"
+            },
+            {
+              "args": [
+                "JS"
+              ],
+              "expected": "JS!"
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": "!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "objects",
+      "title": "Тема 8. Объекты",
+      "description": "Как хранить связанные данные в виде «ключ: значение».",
+      "levels": [
+        {
+          "id": "objects-theory",
+          "type": "theory",
+          "title": "Что такое объект",
+          "requiredRating": 455,
+          "content": [
+            {
+              "type": "text",
+              "text": "Объект хранит данные в виде пар «ключ: значение». Например, у человека есть имя и возраст."
+            },
+            {
+              "type": "code",
+              "text": "const user = {\n  name: \"Анна\",\n  age: 20\n};"
+            },
+            {
+              "type": "text",
+              "text": "Значение читают через точку: user.name. Чтобы изменить или добавить свойство, ему просто присваивают значение."
+            },
+            {
+              "type": "code",
+              "text": "console.log(user.name); // Анна\nuser.age = 21;           // изменили\nuser.city = \"Минск\";     // добавили"
+            },
+            {
+              "type": "text",
+              "text": "Если такого свойства нет, получится undefined."
+            },
+            {
+              "type": "code",
+              "text": "console.log(user.email); // undefined"
+            }
+          ]
+        },
+        {
+          "id": "objects-test",
+          "type": "test",
+          "title": "Тест: объекты",
+          "requiredRating": 455,
+          "questions": [
+            {
+              "text": "Что выведет код?\nconst o = { a: 1, b: 2 };\nconsole.log(o.b);",
+              "options": [
+                "1",
+                "2",
+                "undefined",
+                "b"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\nconst o = { a: 1 };\nconsole.log(o.c);",
+              "options": [
+                "null",
+                "0",
+                "undefined",
+                "Будет ошибка"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Как добавить в объект user свойство city со значением \"Минск\"?",
+              "options": [
+                "user.add(\"city\", \"Минск\")",
+                "user.city = \"Минск\"",
+                "add user.city",
+                "city.user = \"Минск\""
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Как называются пары «ключ: значение» внутри объекта?",
+              "options": [
+                "Свойства",
+                "Циклы",
+                "Условия",
+                "Индексы"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что выведет код?\nconst user = { name: \"Анна\" };\nuser.name = \"Ира\";\nconsole.log(user.name);",
+              "options": [
+                "Анна",
+                "Ира",
+                "undefined",
+                "name"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "В каких скобках записывают объект?",
+              "options": [
+                "В квадратных [ ]",
+                "В круглых ( )",
+                "В фигурных { }",
+                "В угловых < >"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Как прочитать свойство age объекта user?",
+              "options": [
+                "user.age",
+                "user->age",
+                "age.user",
+                "user(age)"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что выведет код?\nconst car = { speed: 50 };\ncar.speed = car.speed + 10;\nconsole.log(car.speed);",
+              "options": [
+                "50",
+                "10",
+                "5010",
+                "60"
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Из чего состоит свойство объекта?",
+              "options": [
+                "Из индекса и цикла",
+                "Из ключа и значения",
+                "Из двух функций",
+                "Из условия и ответа"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\nconst p = { name: \"Олег\" };\np.age = 30;\nconsole.log(p.age);",
+              "options": [
+                "Олег",
+                "undefined",
+                "30",
+                "Будет ошибка"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "objects-practice",
+          "type": "practice",
+          "title": "Практика: полное имя",
+          "requiredRating": 467,
+          "task": "Допиши функцию getFullName(person): у объекта person есть свойства firstName (имя) и lastName (фамилия). Верни строку «Имя Фамилия» через пробел. Например, для { firstName: \"Анна\", lastName: \"Иванова\" } получится \"Анна Иванова\".",
+          "functionName": "getFullName",
+          "starterCode": "function getFullName(person) {\n  // склей имя, пробел и фамилию\n}\n",
+          "tests": [
+            {
+              "args": [
+                {
+                  "firstName": "Анна",
+                  "lastName": "Иванова"
+                }
+              ],
+              "expected": "Анна Иванова"
+            },
+            {
+              "args": [
+                {
+                  "firstName": "Иван",
+                  "lastName": "Петров"
+                }
+              ],
+              "expected": "Иван Петров"
+            },
+            {
+              "args": [
+                {
+                  "lastName": "Сидоров",
+                  "firstName": "Олег"
+                }
+              ],
+              "expected": "Олег Сидоров"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "array-methods",
+      "title": "Тема 9. Методы массивов",
+      "description": "map, filter, find, includes и reduce.",
+      "levels": [
+        {
+          "id": "array-methods-theory",
+          "type": "theory",
+          "title": "Методы массивов",
+          "requiredRating": 520,
+          "content": [
+            {
+              "type": "text",
+              "text": "У массива есть методы — готовые действия. Они не меняют исходный массив, а возвращают новый результат."
+            },
+            {
+              "type": "text",
+              "text": "Метод map применяет функцию к каждому элементу и собирает новый массив."
+            },
+            {
+              "type": "code",
+              "text": "const nums = [1, 2, 3];\nconst doubled = nums.map((x) => x * 2);\nconsole.log(doubled); // [2, 4, 6]"
+            },
+            {
+              "type": "text",
+              "text": "Метод filter оставляет только те элементы, для которых функция вернула true."
+            },
+            {
+              "type": "code",
+              "text": "const ages = [12, 18, 25, 9];\nconst adults = ages.filter((age) => age >= 18);\nconsole.log(adults); // [18, 25]"
+            },
+            {
+              "type": "text",
+              "text": "Метод includes проверяет, есть ли значение в массиве."
+            },
+            {
+              "type": "code",
+              "text": "const list = [5, 8, 12];\nconsole.log(list.includes(8));   // true\nconsole.log(list.includes(100)); // false"
+            }
+          ]
+        },
+        {
+          "id": "array-methods-test",
+          "type": "test",
+          "title": "Тест: методы массивов",
+          "requiredRating": 520,
+          "questions": [
+            {
+              "text": "Что выведет код?\nconsole.log([1, 2, 3].map((x) => x + 1));",
+              "options": [
+                "[1, 2, 3]",
+                "[2, 3, 4]",
+                "[2, 3]",
+                "6"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\nconsole.log([5, 10, 15].filter((x) => x > 7));",
+              "options": [
+                "[5]",
+                "[10, 15]",
+                "[15]",
+                "[5, 10, 15]"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\nconsole.log([1, 2, 3].includes(2));",
+              "options": [
+                "true",
+                "false",
+                "2",
+                "undefined"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Какой метод оставляет в массиве только подходящие элементы?",
+              "options": [
+                "map",
+                "filter",
+                "push",
+                "includes"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Какой метод применяет функцию к каждому элементу и создаёт новый массив?",
+              "options": [
+                "filter",
+                "includes",
+                "map",
+                "pop"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nconsole.log([2, 4].map((x) => x * 10));",
+              "options": [
+                "[2, 4]",
+                "[12, 14]",
+                "[20, 40]",
+                "60"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Что выведет код?\nconsole.log([1, 2].filter((x) => x > 5));",
+              "options": [
+                "[]",
+                "[1, 2]",
+                "undefined",
+                "false"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Какой метод проверяет, есть ли значение в массиве?",
+              "options": [
+                "map",
+                "filter",
+                "push",
+                "includes"
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Что выведет код?\nconst a = [1, 2];\nconst b = a.map((x) => x + 1);\nconsole.log(a);",
+              "options": [
+                "[2, 3]",
+                "[1, 2]",
+                "[1, 2, 3]",
+                "undefined"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что должна вернуть функция в filter, чтобы элемент остался?",
+              "options": [
+                "false",
+                "Сам индекс",
+                "true",
+                "Новый массив"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "array-methods-practice",
+          "type": "practice",
+          "title": "Практика: удвоить числа",
+          "requiredRating": 532,
+          "task": "Допиши функцию doubleAll(numbers): она возвращает новый массив, в котором каждое число удвоено. Например, doubleAll([1, 2, 3]) вернёт [2, 4, 6]. Подсказка: используй метод map.",
+          "functionName": "doubleAll",
+          "starterCode": "function doubleAll(numbers) {\n  // верни numbers.map(...) с функцией, которая умножает x на 2\n}\n",
+          "tests": [
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "expected": [
+                2,
+                4,
+                6
+              ]
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": []
+            },
+            {
+              "args": [
+                [
+                  -1,
+                  0,
+                  5
+                ]
+              ],
+              "expected": [
+                -2,
+                0,
+                10
+              ]
+            },
+            {
+              "args": [
+                [
+                  10
+                ]
+              ],
+              "expected": [
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "title": "Тема 10. Обработка ошибок",
+      "description": "try, catch, finally и throw: как не дать программе упасть.",
+      "levels": [
+        {
+          "id": "errors-theory",
+          "type": "theory",
+          "title": "Ошибки и try...catch",
+          "requiredRating": 585,
+          "content": [
+            {
+              "type": "text",
+              "text": "Иногда в программе возникает ошибка, например, из-за неверных данных. Чтобы программа не упала, ошибку можно перехватить."
+            },
+            {
+              "type": "text",
+              "text": "Для этого есть конструкция try...catch. Код в try выполняется как обычно. Если в нём случилась ошибка, программа переходит в catch."
+            },
+            {
+              "type": "code",
+              "text": "try {\n  JSON.parse(\"не JSON\");\n} catch (error) {\n  console.log(\"Произошла ошибка\");\n}\n// Произошла ошибка"
+            },
+            {
+              "type": "text",
+              "text": "Блок finally выполняется всегда: и при ошибке, и без неё."
+            },
+            {
+              "type": "text",
+              "text": "Свою ошибку можно вызвать самому оператором throw."
+            },
+            {
+              "type": "code",
+              "text": "try {\n  throw new Error(\"Ой\");\n} catch (error) {\n  console.log(error.message); // Ой\n}"
+            }
+          ]
+        },
+        {
+          "id": "errors-test",
+          "type": "test",
+          "title": "Тест: обработка ошибок",
+          "requiredRating": 585,
+          "questions": [
+            {
+              "text": "Какая конструкция перехватывает ошибки?",
+              "options": [
+                "if...else",
+                "try...catch",
+                "for...of",
+                "switch"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что выведет код?\ntry {\n  console.log(1);\n} catch (e) {\n  console.log(2);\n}",
+              "options": [
+                "1",
+                "2",
+                "1 и 2",
+                "Ничего"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что выведет код?\ntry {\n  throw new Error(\"Ой\");\n} catch (e) {\n  console.log(e.message);\n}",
+              "options": [
+                "Error",
+                "Ой",
+                "undefined",
+                "Ничего"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Когда выполняется блок finally?",
+              "options": [
+                "Только при ошибке",
+                "Только без ошибки",
+                "Всегда",
+                "Никогда"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Какой оператор создаёт свою ошибку?",
+              "options": [
+                "return",
+                "catch",
+                "throw",
+                "break"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "В каком блоке пишут код, где может возникнуть ошибка?",
+              "options": [
+                "catch",
+                "finally",
+                "try",
+                "throw"
+              ],
+              "answer": 2
+            },
+            {
+              "text": "Когда выполняется блок catch?",
+              "options": [
+                "Когда в try случилась ошибка",
+                "Всегда после блока try",
+                "Только когда ошибок нет",
+                "До начала блока try"
+              ],
+              "answer": 0
+            },
+            {
+              "text": "Что выведет код?\ntry {\n  console.log(\"a\");\n} finally {\n  console.log(\"b\");\n}",
+              "options": [
+                "только a",
+                "только b",
+                "Ничего",
+                "a и b"
+              ],
+              "answer": 3
+            },
+            {
+              "text": "Что выведет код?\ntry {\n  throw new Error(\"x\");\n  console.log(1);\n} catch (e) {\n  console.log(2);\n}",
+              "options": [
+                "1",
+                "2",
+                "1 и 2",
+                "Ничего"
+              ],
+              "answer": 1
+            },
+            {
+              "text": "Что содержит свойство error.message?",
+              "options": [
+                "Номер строки с ошибкой",
+                "Весь код программы",
+                "Текст сообщения об ошибке",
+                "Имя файла программы"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "id": "errors-practice",
+          "type": "practice",
+          "title": "Практика: проверка JSON",
+          "requiredRating": 597,
+          "task": "Допиши функцию isValidJson(text): она возвращает true, если строку text можно разобрать через JSON.parse, и false, если JSON.parse выбросил ошибку. Например, isValidJson(\"[1,2]\") вернёт true, а isValidJson(\"не json\") — false.",
+          "functionName": "isValidJson",
+          "starterCode": "function isValidJson(text) {\n  try {\n    // разбери text через JSON.parse и верни true\n  } catch (error) {\n    // если была ошибка, верни false\n  }\n}\n",
+          "tests": [
+            {
+              "args": [
+                "{\"a\":1}"
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                "[1,2]"
+              ],
+              "expected": true
+            },
+            {
+              "args": [
+                "не json"
+              ],
+              "expected": false
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": false
+            },
+            {
+              "args": [
+                "5"
+              ],
+              "expected": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
